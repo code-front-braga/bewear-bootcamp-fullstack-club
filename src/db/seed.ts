@@ -1,7 +1,16 @@
 import crypto from 'crypto';
 
 import { db } from '.';
-import { categoryTable, productTable, productVariantTable } from './schema';
+import {
+	cartItemTable,
+	cartTable,
+	categoryTable,
+	orderItemTable,
+	orderTable,
+	productTable,
+	productVariantTable,
+	shippingAddressTable,
+} from './schema';
 
 const productImages = {
 	Mochila: {
@@ -542,6 +551,11 @@ async function main() {
 	try {
 		// Limpar dados existentes
 		console.log('🧹 Limpando dados existentes...');
+		await db.delete(cartItemTable);
+		await db.delete(orderItemTable);
+		await db.delete(cartTable);
+		await db.delete(orderTable);
+		await db.delete(shippingAddressTable);
 		await db.delete(productVariantTable);
 		await db.delete(productTable);
 		await db.delete(categoryTable);
