@@ -1,19 +1,19 @@
-import "./globals.css";
+import './globals.css';
 
+import ReactQueryProvider from '@/providers/react-query';
 
+import { inter } from './fonts';
 
 export default function RootLayout({
-  children,
+	children,
 }: Readonly<{
-  children: React.ReactNode;
+	children: React.ReactNode;
 }>) {
-  return (
-    <html lang="en">
-      <body
-        className={`antialiased`}
-      >
-        {children}
-      </body>
-    </html>
-  );
+	return (
+		<html lang="en">
+			<body className={`${inter.className} antialiased`}>
+				<ReactQueryProvider>{children}</ReactQueryProvider>
+			</body>
+		</html>
+	);
 }
