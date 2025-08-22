@@ -35,7 +35,7 @@ const SignInForm = () => {
 
 	const router = useRouter();
 
-	const onSubmit = async (data: SignInFormType) => {
+	const handleSigInSubmit = async (data: SignInFormType) => {
 		await authClient.signIn.email({
 			email: data.email,
 			password: data.password,
@@ -81,7 +81,10 @@ const SignInForm = () => {
 				</CardHeader>
 
 				<Form {...form}>
-					<form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+					<form
+						onSubmit={form.handleSubmit(handleSigInSubmit)}
+						className="space-y-8"
+					>
 						<CardContent className="grid gap-6">
 							<FormField
 								control={form.control}
