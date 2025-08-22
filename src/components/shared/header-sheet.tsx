@@ -1,10 +1,13 @@
-import { Link, LogInIcon, LogOutIcon, MenuIcon, Sheet } from 'lucide-react';
+import { LogInIcon, LogOutIcon, MenuIcon } from 'lucide-react';
+import Link from 'next/link';
 
+import { PathEnums } from '@/app/authentication/enums/path-enums';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { authClient } from '@/lib/auth-client';
 
 import { Button } from '../ui/button';
 import {
+	Sheet,
 	SheetContent,
 	SheetHeader,
 	SheetTitle,
@@ -68,7 +71,7 @@ const HeaderSheet = ({ session }: HeaderSheetProps) => {
 						<div className="flex items-center justify-between">
 							<h2 className="font-semibold">Olá. Faça seu login!</h2>
 							<Button size="icon" asChild variant="outline">
-								<Link href="/authentication">
+								<Link href={PathEnums.AUTHENTICATION}>
 									<LogInIcon />
 								</Link>
 							</Button>

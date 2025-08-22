@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { PathEnums } from '@/app/authentication/enums/path-enums';
 import { authClient } from '@/lib/auth-client';
 
+import { Cart } from './cart';
 import HeaderSheet from './header-sheet';
 
 export const Header = () => {
@@ -24,7 +25,7 @@ export const Header = () => {
 				<HeaderSheet
 					session={session ? { user: { name, email, image } } : null}
 				/>
-				{/* <Cart /> */}
+				<Cart />
 			</div>
 		</header>
 	);
