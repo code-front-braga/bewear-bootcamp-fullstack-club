@@ -40,9 +40,9 @@ export const Cart = () => {
 					<div className="flex h-full max-h-full flex-col overflow-hidden">
 						{cartIsEmpty ? (
 							<div className="flex h-full flex-col items-center justify-center">
-								<ShoppingCart size={48} color={Colors.PRIMARY} />
-								<p className="mt-2 text-xl font-bold">Carrinho vazio</p>
-								<p className="text-muted-foreground text-sm">
+								<ShoppingCart size={36} color={Colors.PRIMARY} />
+								<p className="mt-2 text-lg font-bold">Carrinho vazio</p>
+								<p className="text-muted-foreground text-center text-sm">
 									Adicione produtos agora mesmo!
 								</p>
 							</div>

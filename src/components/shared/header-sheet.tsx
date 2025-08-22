@@ -1,8 +1,8 @@
 import { LogInIcon, LogOutIcon, MenuIcon } from 'lucide-react';
 import Link from 'next/link';
 
-import { PathEnums } from '@/enums/path-enums';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { PathEnums } from '@/enums/path-enums';
 import { authClient } from '@/lib/auth-client';
 
 import { Button } from '../ui/button';
@@ -52,7 +52,9 @@ const HeaderSheet = ({ session }: HeaderSheetProps) => {
 									</Avatar>
 
 									<div>
-										<h3 className="font-semibold">{session?.user?.name}</h3>
+										<h3 className="text-sm font-semibold">
+											{session?.user?.name}
+										</h3>
 										<span className="text-muted-foreground block text-xs">
 											{session?.user?.email}
 										</span>
