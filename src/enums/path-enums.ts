@@ -3,4 +3,6 @@ export enum PathEnums {
 	AUTHENTICATION = '/authentication',
 	PRODUCT_VARIANT = '/product-variant',
 	CATEGORY = '/category',
+	CART_IDENTIFICATION = '/cart/identification',
+	CART_CONFIRMATION = '/cart/confirmation',
 }
