@@ -25,7 +25,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { authClient } from '@/lib/auth-client';
 
-import { PathEnums } from '../enums/path-enums';
+import { PathEnums } from '../../../enums/path-enums';
 import { signInFormSchema, SignInFormType } from '../schemas/sign-in-schema';
 
 const SignInForm = () => {

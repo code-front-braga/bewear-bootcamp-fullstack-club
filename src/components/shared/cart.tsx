@@ -1,9 +1,10 @@
 'use client';
 
-import { ShoppingBasketIcon } from 'lucide-react';
+import { ShoppingBasketIcon, ShoppingCart } from 'lucide-react';
 import Link from 'next/link';
 
 import { Button } from '@/components/ui/button';
+import { Colors } from '@/enums/colors';
 import { formatCentsToBRL } from '@/helpers/format-cents-to-brl';
 import { useCart } from '@/hooks/queries/use-cart';
 
@@ -20,6 +21,9 @@ import CartItem from './cart-item';
 
 export const Cart = () => {
 	const { data: cart } = useCart();
+
+	const cartIsEmpty = cart?.items.length === 0;
+
 	return (
 		<Sheet>
 			<SheetTrigger asChild>
@@ -34,24 +38,34 @@ export const Cart = () => {
 
 				<div className="flex h-full flex-col px-5 pb-5">
 					<div className="flex h-full max-h-full flex-col overflow-hidden">
-						<ScrollArea className="h-full">
-							<div className="flex h-full flex-col gap-8">
-								{cart?.items.map(item => (
-									<CartItem
-										key={item.id}
-										id={item.id}
-										productVariantId={item.productVariant.id}
-										productName={item.productVariant.product.name}
-										productVariantName={item.productVariant.name}
-										productVariantImageUrl={item.productVariant.imageUrl}
-										productVariantPriceInCents={
-											item.productVariant.priceInCents
-										}
-										quantity={item.quantity}
-									/>
-								))}
+						{cartIsEmpty ? (
+							<div className="flex h-full flex-col items-center justify-center">
+								<ShoppingCart size={48} color={Colors.PRIMARY} />
+								<p className="mt-2 text-xl font-bold">Carrinho vazio</p>
+								<p className="text-muted-foreground text-sm">
+									Adicione produtos agora mesmo!
+								</p>
 							</div>
-						</ScrollArea>
+						) : (
+							<ScrollArea className="h-full">
+								<div className="flex h-full flex-col gap-8">
+									{cart?.items.map(item => (
+										<CartItem
+											key={item.id}
+											id={item.id}
+											productVariantId={item.productVariant.id}
+											productName={item.productVariant.product.name}
+											productVariantName={item.productVariant.name}
+											productVariantImageUrl={item.productVariant.imageUrl}
+											productVariantPriceInCents={
+												item.productVariant.priceInCents
+											}
+											quantity={item.quantity}
+										/>
+									))}
+								</div>
+							</ScrollArea>
+						)}
 					</div>
 
 					{cart?.items && cart?.items.length > 0 && (

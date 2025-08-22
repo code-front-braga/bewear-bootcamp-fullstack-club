@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { PathEnums } from '@/app/authentication/enums/path-enums';
+import { PathEnums } from '@/enums/path-enums';
 import { authClient } from '@/lib/auth-client';
 
 import { Cart } from './cart';

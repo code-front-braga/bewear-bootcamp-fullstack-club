@@ -1,7 +1,7 @@
 import { LogInIcon, LogOutIcon, MenuIcon } from 'lucide-react';
 import Link from 'next/link';
 
-import { PathEnums } from '@/app/authentication/enums/path-enums';
+import { PathEnums } from '@/enums/path-enums';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { authClient } from '@/lib/auth-client';
 
