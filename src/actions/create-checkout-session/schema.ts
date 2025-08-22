@@ -7,3 +7,8 @@ export const createCheckoutSessionSchema = z.object({
 export type CreateCheckoutSessionSchema = z.infer<
   typeof createCheckoutSessionSchema
 >;
+
+export type CreateCheckoutSessionResponse = {
+  id: string;
+  url: string | null;
+};
